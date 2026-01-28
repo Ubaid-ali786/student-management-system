@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Project | Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> <span>Project Portal</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i> <span>Dashboard</span>
+                </a>
+                <a href="data-management.html" class="nav-item">
+                    <i class="fas fa-database"></i> <span>Data Management</span>
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <i class="fas fa-user"></i> <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">S</div>
+                    <div class="user-info">
+                        <h4 id="usernameDisplay">Student</h4>
+                        <p>Online</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                
+                <div class="topbar-actions">
+                    <div class="notification">
+                        <i class="fas fa-bell"></i>
+                        <div class="notification-badge"></div>
+                    </div>
+                    <div class="date-display">
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">S</div>
+                <h1 id="profileName">Student User</h1>
+                <p>Computer Science Student | Project Portal User</p>
+                <div class="d-flex gap-2 justify-center">
+                    <button class="btn" id="editProfileBtn">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                    <button class="btn btn-outline" onclick="window.location.href='dashboard.html'">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Profile Details -->
+            <div class="profile-details">
+                <div class="profile-card">
+                    <h3><i class="fas fa-info-circle"></i> Personal Information</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Full Name</span>
+                        <span class="detail-value" id="fullName">Student User</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Username</span>
+                        <span class="detail-value" id="userName">student</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Email</span>
+                        <span class="detail-value" id="userEmail">student@college.edu</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Student ID</span>
+                        <span class="detail-value" id="studentId">CS2023001</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Department</span>
+                        <span class="detail-value" id="department">Computer Science</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Semester</span>
+                        <span class="detail-value" id="semester">6th</span>
+                    </div>
+                </div>
+                
+                <div class="profile-card">
+                    <h3><i class="fas fa-chart-line"></i> Account Statistics</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Member Since</span>
+                        <span class="detail-value" id="memberSince">October 2023</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Total Projects</span>
+                        <span class="detail-value" id="totalProjectsCount">0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Data Entries</span>
+                        <span class="detail-value" id="dataEntriesCount">0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Last Login</span>
+                        <span class="detail-value" id="lastLogin">Today</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Account Status</span>
+                        <span class="detail-value"><span class="badge badge-success">Active</span></span>
+                    </div>
+                </div>
+                
+                <div class="profile-card">
+                    <h3><i class="fas fa-cog"></i> Account Settings</h3>
+                    <div class="mb-3">
+                        <button class="btn btn-outline" id="changePasswordBtn">
+                            <i class="fas fa-key"></i> Change Password
+                        </button>
+                    </div>
+                    <div class="mb-3">
+                        <button class="btn btn-outline" id="notificationSettingsBtn">
+                            <i class="fas fa-bell"></i> Notification Settings
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline" id="privacySettingsBtn">
+                            <i class="fas fa-shield-alt"></i> Privacy Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="close-modal" id="closeEditModal">&times;</button>
+            </div>
+            <form id="editProfileForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="editFullName">Full Name</label>
+                        <input type="text" id="editFullName" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmail">Email Address</label>
+                        <input type="email" id="editEmail" placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editStudentId">Student ID</label>
+                        <input type="text" id="editStudentId" placeholder="Enter your student ID">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editDepartment">Department</label>
+                        <input type="text" id="editDepartment" placeholder="Enter your department">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editSemester">Semester</label>
+                        <select id="editSemester">
+                            <option value="1st">1st Semester</option>
+                            <option value="2nd">2nd Semester</option>
+                            <option value="3rd">3rd Semester</option>
+                            <option value="4th">4th Semester</option>
+                            <option value="5th">5th Semester</option>
+                            <option value="6th">6th Semester</option>
+                            <option value="7th">7th Semester</option>
+                            <option value="8th">8th Semester</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+                    <button type="submit" class="btn" id="saveProfileBtn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>
